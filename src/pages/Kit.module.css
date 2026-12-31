@@ -1,0 +1,103 @@
+.page {
+  padding-block: var(--space-7);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+}
+
+.note {
+  max-width: 60ch;
+  margin-top: var(--space-3);
+  color: var(--c-ink-muted);
+}
+
+.toggle {
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--c-pasture);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--c-pasture);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.group {
+  margin-top: var(--space-7);
+}
+
+.groupTitle {
+  font-size: var(--fs-xl);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.cell {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-m);
+  background: #fff;
+}
+
+.stage {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  height: 13rem;
+  padding: var(--space-4) var(--space-4) 0;
+  background: linear-gradient(180deg, var(--c-sky) 0%, #e6f0f5 78%, #b7d39a 78%, #a6c886 100%);
+}
+
+.stage > svg {
+  max-height: 100%;
+  margin-bottom: 0.4rem;
+}
+
+.wide > svg {
+  width: 100%;
+}
+
+.small {
+  width: 4rem;
+}
+
+.packet {
+  width: 7.5rem;
+}
+
+.medium {
+  width: 8rem;
+}
+
+.wideItem {
+  width: 90%;
+}
+
+.caption {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-s);
+}
+
+.caption strong {
+  display: block;
+  font-size: var(--fs-base);
+}
+
+.caption code {
+  color: var(--c-ink-muted);
+}

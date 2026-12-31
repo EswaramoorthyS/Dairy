@@ -1,0 +1,28 @@
+.introArt {
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  aspect-ratio: 30 / 16;
+}
+
+.introArt > svg {
+  position: absolute;
+  bottom: 0;
+}
+
+.introTurbine {
+  left: 4%;
+  height: 100%;
+  width: auto;
+}
+
+.introTurbineSmall {
+  right: 2%;
+  height: 62%;
+  width: auto;
+}
+
+.introCow {
+  left: 30%;
+  width: 48%;
+}

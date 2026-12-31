@@ -1,0 +1,71 @@
+.section {
+  --section-muted: var(--c-ink-muted);
+
+  padding-block: var(--space-9);
+}
+
+.white {
+  background: #fff;
+}
+
+.sky {
+  background: var(--c-sky);
+}
+
+.meadow {
+  background: var(--c-meadow);
+}
+
+.night {
+  --section-muted: rgb(207 227 238 / 0.75);
+
+  background: var(--c-night);
+  color: var(--c-milk);
+}
+
+.pasture {
+  --section-muted: rgb(248 250 251 / 0.8);
+
+  background: var(--c-pasture);
+  color: var(--c-milk);
+}
+
+/* On the dark sections: brass-soft focus rings, and links that keep 4.5:1 */
+.night,
+.pasture {
+  --focus-ring: var(--c-brass-soft);
+}
+
+.night a {
+  color: var(--c-brass-soft);
+}
+
+/* Brass-soft on pasture is only 4.3:1, so links there stay milk white */
+.pasture a {
+  color: var(--c-milk);
+}
+
+.head {
+  max-width: 42rem;
+  margin-bottom: var(--space-7);
+}
+
+.title {
+  font-size: var(--fs-3xl);
+}
+
+.lead {
+  margin-top: var(--space-3);
+  font-size: var(--fs-m);
+  color: var(--section-muted);
+}
+
+@media (max-width: 30rem) {
+  .section {
+    padding-block: var(--space-8);
+  }
+
+  .head {
+    margin-bottom: var(--space-6);
+  }
+}

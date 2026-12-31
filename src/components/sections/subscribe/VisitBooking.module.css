@@ -1,0 +1,73 @@
+.visit {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.about {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* A small yard scene: the barn, a herder and a cow waiting to meet visitors */
+.art {
+  position: relative;
+  aspect-ratio: 40 / 24;
+  border-bottom: 10px solid #8fbd6c;
+}
+
+.art > svg {
+  position: absolute;
+  bottom: 0;
+}
+
+.barn {
+  left: 0;
+  width: 78%;
+}
+
+.worker {
+  left: 62%;
+  height: 52%;
+  width: auto;
+}
+
+.cow {
+  right: 0;
+  width: 36%;
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* A little brass bell for each line */
+.facts li::before {
+  content: '';
+  flex: none;
+  width: 0.8rem;
+  height: 0.9rem;
+  margin-top: 0.35rem;
+  border-radius: 0.4rem 0.4rem 0.15rem 0.15rem;
+  background: var(--c-brass);
+  box-shadow: inset 0 -3px 0 #a87a1f;
+}
+
+@media (max-width: 60rem) {
+  .visit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .art {
+    max-width: 30rem;
+  }
+}

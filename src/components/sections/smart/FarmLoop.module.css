@@ -1,0 +1,139 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.loop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.ring {
+  width: 100%;
+  height: auto;
+}
+
+/* The dots travel round the ring, clockwise, like the loop itself */
+.flow {
+  transform-box: view-box;
+  transform-origin: 200px 200px;
+  animation: flow 12s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.number {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-stretch: 125%;
+  font-weight: 800;
+  fill: var(--c-ink);
+}
+
+.centre {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-stretch: 125%;
+  font-weight: 800;
+  fill: var(--c-milk);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+  counter-reset: loop;
+}
+
+.steps li {
+  position: relative;
+  padding-left: 2.5rem;
+  counter-increment: loop;
+}
+
+.steps li::before {
+  content: counter(loop);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--c-brass);
+  color: var(--c-ink);
+  font-size: var(--fs-s);
+  font-stretch: var(--stretch-wide);
+  font-weight: 800;
+}
+
+.stepTitle {
+  font-size: var(--fs-m);
+}
+
+.stepText {
+  margin-top: var(--space-1);
+  font-size: var(--fs-s);
+  color: rgb(248 250 251 / 0.82);
+}
+
+.notes {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.note {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-end;
+  padding: var(--space-4);
+  border-radius: var(--radius-m);
+  background: rgb(0 0 0 / 0.14);
+  font-size: var(--fs-s);
+  color: rgb(248 250 251 / 0.85);
+}
+
+.noteTitle {
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-l);
+  color: var(--c-milk);
+}
+
+/* Both drawings take a 6rem column, so the two notes' text lines up */
+.turbine {
+  flex: none;
+  width: 3.5rem;
+  margin-inline: 1.25rem;
+}
+
+.pond {
+  flex: none;
+  width: 6rem;
+}
+
+@media (max-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 36rem) {
+  .loop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ring {
+    max-width: 16rem;
+    margin-inline: auto;
+  }
+}

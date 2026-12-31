@@ -1,0 +1,202 @@
+.planner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-7);
+  counter-reset: step;
+}
+
+/* Each part of the plan is a numbered step: the choices really are made in order */
+.step > legend {
+  display: flex;
+  padding: 0;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-l);
+  font-stretch: var(--stretch-wide);
+  font-weight: 800;
+}
+
+.step > legend::before {
+  counter-increment: step;
+  content: counter(step);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--c-night);
+  color: var(--c-brass-soft);
+  font-size: var(--fs-base);
+}
+
+.step {
+  /* Four milks fit in one row next to the summary */
+  --card-min: 7.5rem;
+}
+
+fieldset.step {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.added {
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--c-pasture);
+  border-radius: var(--radius-s);
+  background: #eef5f0;
+  font-weight: 700;
+}
+
+.details {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-m);
+  background: #fff;
+}
+
+.address {
+  min-height: 5.5rem;
+}
+
+.submitArea {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.inlineTotal {
+  font-weight: 700;
+}
+
+/* The running total, on the night colour so it reads as the receipt for the choices beside it */
+.summary {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-5));
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-m);
+  background: var(--c-night);
+  color: var(--c-milk);
+}
+
+.summaryHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.summaryPacket {
+  flex: none;
+  width: 4.5rem;
+}
+
+.summaryTitle {
+  font-size: var(--fs-xl);
+}
+
+.summaryLine {
+  margin-top: var(--space-1);
+  color: rgb(207 227 238 / 0.85);
+}
+
+.pouches {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) 0 0;
+  border-top: 1px solid rgb(207 227 238 / 0.16);
+  list-style: none;
+  font-size: var(--fs-s);
+}
+
+.pouches li::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.7rem;
+  margin-right: var(--space-2);
+  border-radius: 2px 2px 3px 3px;
+  background: var(--c-milk);
+}
+
+.weekly {
+  margin-top: calc(var(--space-2) * -1);
+  font-size: var(--fs-s);
+  color: rgb(207 227 238 / 0.85);
+}
+
+.prices {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid rgb(207 227 238 / 0.16);
+}
+
+.prices > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.prices dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The monthly total gets its own line, like the bottom of a receipt */
+.prices > .total {
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.total dt {
+  font-weight: 700;
+}
+
+.total dd {
+  color: var(--c-brass-soft);
+  font-size: var(--fs-3xl);
+  font-stretch: var(--stretch-wide);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.small {
+  font-size: var(--fs-s);
+  color: rgb(207 227 238 / 0.75);
+}
+
+.done {
+  align-self: start;
+}
+
+@media (max-width: 60rem) {
+  .planner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .summary {
+    position: static;
+  }
+}
+
+@media (max-width: 36rem) {
+  .details {
+    padding: var(--space-4);
+  }
+}

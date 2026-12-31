@@ -1,0 +1,27 @@
+.introArt {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  aspect-ratio: 34 / 17;
+}
+
+.introArt > svg {
+  position: absolute;
+  bottom: 0;
+}
+
+.introTree {
+  left: 0;
+  height: 70%;
+  width: auto;
+}
+
+.introBarn {
+  left: 14%;
+  width: 72%;
+}
+
+.introCow {
+  right: 0;
+  width: 30%;
+}

@@ -1,0 +1,151 @@
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 6px;
+  border-radius: var(--radius-s);
+}
+
+.legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.hint {
+  margin-top: var(--space-1);
+  font-size: var(--fs-s);
+  color: var(--c-ink-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.cards {
+  display: grid;
+  /* Cards share the row (auto-fit); set --card-min to fit more or fewer in a row */
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--card-min, 8.5rem), 100%), 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--c-control);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  cursor: pointer;
+  transition:
+    border-color 0.15s var(--ease-out),
+    background-color 0.15s var(--ease-out);
+}
+
+.cards .option {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-3);
+  border-radius: var(--radius-m);
+}
+
+.option:hover {
+  border-color: var(--c-ink);
+}
+
+/* The chosen option: pasture border and a pale wash */
+.option:has(.input:checked) {
+  border-color: var(--c-pasture);
+  border-width: 2.5px;
+  background: #eef5f0;
+}
+
+.option:has(.input:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.option[data-disabled='true'] {
+  border-style: dashed;
+  background: transparent;
+  color: var(--c-ink-muted);
+  cursor: not-allowed;
+}
+
+.input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--c-pasture);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.cards .input {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+.art {
+  display: flex;
+  align-items: flex-end;
+  height: 5rem;
+}
+
+.art > svg {
+  width: auto;
+  height: 100%;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.description {
+  font-size: var(--fs-s);
+  color: var(--c-ink-muted);
+}
+
+.error {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: var(--space-2);
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--c-error);
+}
+
+.error::before {
+  content: '!';
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.1rem;
+  border-radius: 50%;
+  background: var(--c-error);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1;
+}

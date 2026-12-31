@@ -1,0 +1,9 @@
+.more {
+  max-width: 40rem;
+  margin-top: var(--space-6);
+  color: var(--c-ink-muted);
+}
+
+.more a {
+  font-weight: 700;
+}

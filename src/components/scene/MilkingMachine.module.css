@@ -1,0 +1,66 @@
+/* Milk flowing: the dash pattern moves along each tube (one pattern = 12 units) */
+.flowIn {
+  animation: flow-in 0.9s linear var(--delay, 0s) infinite;
+}
+
+.flowOut {
+  animation: flow-out 0.9s linear var(--delay, 0s) infinite;
+}
+
+@keyframes flow-in {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 24;
+  }
+}
+
+@keyframes flow-out {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.milk {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: fill 6s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.led {
+  animation: blink 1.2s steps(1) var(--delay, 0s) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: level 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes level {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}

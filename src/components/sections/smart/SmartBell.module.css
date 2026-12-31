@@ -1,0 +1,116 @@
+/* Labels | drawing | labels. The labels sit at the heights the leader lines end at. */
+.diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.art {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.parts {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.part {
+  position: absolute;
+  width: 100%;
+  transform: translateY(-1.1em);
+}
+
+.left .part {
+  padding-right: var(--space-3);
+  text-align: right;
+}
+
+.right .part {
+  padding-left: var(--space-3);
+}
+
+.partName {
+  font-size: var(--fs-m);
+}
+
+.partText {
+  margin-top: var(--space-1);
+  font-size: var(--fs-s);
+  color: rgb(207 227 238 / 0.78);
+}
+
+/* The one looping motion here: the radio sending its readings */
+.signal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: signal 2.4s ease-out infinite;
+}
+
+@keyframes signal {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.led {
+  animation: led 2.4s steps(1) infinite;
+}
+
+@keyframes led {
+  50% {
+    fill: var(--c-brass);
+  }
+}
+
+.bell {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+@media (max-width: 60rem) {
+  .diagram {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .art {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+
+  .leader {
+    display: none;
+  }
+
+  .parts {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .part {
+    position: static;
+    transform: none;
+  }
+
+  .left .part,
+  .right .part {
+    padding: 0;
+    text-align: left;
+  }
+}
+
+@media (max-width: 30rem) {
+  .diagram {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

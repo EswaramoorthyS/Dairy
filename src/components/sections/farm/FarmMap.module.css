@@ -1,0 +1,181 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.map {
+  position: relative;
+}
+
+.art {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-l);
+  box-shadow: 0 24px 48px -32px rgb(27 36 64 / 0.5);
+}
+
+.rotor {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: rotor 4s linear infinite;
+}
+
+@keyframes rotor {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple 3.2s ease-out infinite;
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.pins {
+  position: absolute;
+  inset: 0;
+}
+
+.pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  transform: translate(-0.95rem, -50%);
+  cursor: pointer;
+}
+
+.dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--c-milk);
+  border-radius: 50%;
+  background: var(--c-night);
+  box-shadow: 0 4px 10px rgb(27 36 64 / 0.35);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.dot::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--c-brass);
+}
+
+.pinLabel {
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgb(248 250 251 / 0.92);
+  color: var(--c-night);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pin:hover .dot {
+  transform: scale(1.12);
+}
+
+.pin[aria-pressed='true'] .dot {
+  background: var(--c-brass);
+  transform: scale(1.2);
+}
+
+.pin[aria-pressed='true'] .dot::after {
+  background: var(--c-night);
+}
+
+.pin[aria-pressed='true'] .pinLabel {
+  background: var(--c-night);
+  color: var(--c-milk);
+}
+
+.panel {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-5));
+  padding: var(--space-5);
+  border-left: 4px solid var(--c-brass);
+  background: #fff;
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+}
+
+.placeName {
+  font-size: var(--fs-xl);
+}
+
+.placeText {
+  margin-top: var(--space-3);
+  color: var(--c-ink-muted);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+.facts li {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.facts li::before {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.55em;
+  border-radius: 50%;
+  background: var(--c-pasture);
+}
+
+@media (max-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    position: static;
+  }
+
+  /* Pins are too close for labels on small maps: keep the name for screen readers only */
+  .pinLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .pin {
+    padding: 0.3rem;
+    transform: translate(-50%, -50%);
+  }
+}

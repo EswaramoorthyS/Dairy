@@ -1,0 +1,387 @@
+/* ---------- Pinned scroll tour ---------- */
+
+.tour {
+  --focus-ring: var(--c-brass-soft);
+
+  position: relative;
+  /* Scroll distance: a little over one screen per stage */
+  height: calc(var(--stages) * 110svh);
+  background: var(--c-night);
+}
+
+.viewport {
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100svh - var(--header-h));
+  overflow: clip;
+}
+
+.sky,
+.night {
+  position: absolute;
+  inset: 0;
+}
+
+.night {
+  z-index: 2;
+  background: var(--c-night);
+  pointer-events: none;
+}
+
+.stars {
+  position: absolute;
+  inset: 0 0 45% 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* A crescent: a transparent circle whose offset shadow forms the lit edge */
+.moon {
+  position: absolute;
+  top: 14%;
+  right: 14%;
+  width: clamp(2.25rem, 5svh, 3.25rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: -0.7rem 0.4rem 0 0 var(--c-brass-soft);
+}
+
+.sun {
+  position: absolute;
+  right: 18%;
+  width: clamp(4.5rem, 11svh, 7rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff7de 0%,
+    #f6e3ad 42%,
+    rgb(236 211 154 / 0.45) 60%,
+    rgb(236 211 154 / 0) 72%
+  );
+}
+
+.far {
+  position: absolute;
+  bottom: 20%;
+  left: 0;
+  width: calc(100% + var(--far-shift, 0px));
+  height: 30%;
+}
+
+.hills {
+  width: 100%;
+  height: 100%;
+}
+
+.skyline {
+  position: absolute;
+  right: 0;
+  bottom: 12%;
+  height: 70%;
+  width: auto;
+}
+
+.track {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  display: flex;
+  width: calc(var(--stage-w, 100vw) * var(--stages));
+}
+
+.stage {
+  position: relative;
+  flex: none;
+  width: var(--stage-w, 100vw);
+  height: 100%;
+}
+
+.ground {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 24%;
+  background: linear-gradient(180deg, #84ad69 0%, #6f9a56 35%, #5c8848 100%);
+}
+
+.road,
+.frameRoad {
+  position: absolute;
+  bottom: 3%;
+  height: 10%;
+  background: #4b5560;
+}
+
+.road {
+  /* From the vans stage (the fifth) to the end of the tour */
+  left: calc(var(--stage-w, 100vw) * 4);
+  width: calc(var(--stage-w, 100vw) * (var(--stages) - 4));
+}
+
+.frameRoad {
+  left: 0;
+  right: 0;
+}
+
+.road::after,
+.frameRoad::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 3px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(90deg, #eef2f4 0 28px, transparent 28px 56px);
+}
+
+/* Drawings inside a stage: height is set inline, width follows the drawing's shape */
+.place {
+  position: absolute;
+}
+
+.place > svg {
+  width: auto;
+  height: 100%;
+}
+
+.stall {
+  height: 100%;
+}
+
+/* ---------- Words over the scene ---------- */
+
+.hero,
+.caption {
+  position: absolute;
+  z-index: 4;
+  top: clamp(1.25rem, 6svh, 4rem);
+  left: var(--gutter);
+}
+
+.hero {
+  right: var(--gutter);
+  max-width: 42rem;
+  color: var(--c-milk);
+}
+
+.title {
+  max-width: 14ch;
+  font-size: min(var(--fs-4xl), 8.5svh);
+}
+
+/* Each sentence of the headline starts on its own line */
+.titleLine {
+  display: block;
+}
+
+.keepTogether {
+  white-space: nowrap;
+}
+
+.lead {
+  max-width: 46ch;
+  margin-top: var(--space-4);
+  color: var(--c-sky);
+  font-size: var(--fs-m);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  color: var(--c-sky);
+  font-size: var(--fs-s);
+}
+
+.hintArrow {
+  display: inline-block;
+  font-size: var(--fs-m);
+  animation: hint 1.6s ease-in-out infinite;
+}
+
+@keyframes hint {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.caption {
+  width: min(30rem, calc(100% - 2 * var(--gutter)));
+  padding: var(--space-5);
+  border-radius: var(--radius-m);
+  background: rgb(27 36 64 / 0.8);
+  color: var(--c-milk);
+  backdrop-filter: blur(8px);
+}
+
+.clock {
+  color: var(--c-brass-soft);
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem);
+  font-stretch: 125%;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.stageTitle {
+  margin-top: var(--space-3);
+  font-size: var(--fs-xl);
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.stageText {
+  max-width: 44ch;
+  margin-top: var(--space-2);
+  color: var(--c-sky);
+}
+
+.rail {
+  margin-top: var(--space-4);
+}
+
+.railList {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.08);
+  list-style: none;
+}
+
+.railButton {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--c-sky);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+
+.railButton:hover {
+  color: var(--c-milk);
+}
+
+.railButton[aria-current='step'] {
+  background: var(--c-brass);
+  color: var(--c-ink);
+}
+
+@media (max-width: 34rem) {
+  .caption {
+    padding: var(--space-4);
+  }
+
+  .stageText {
+    font-size: var(--fs-s);
+  }
+
+  /* Seven stops share the caption width equally, so the rail never runs past the card */
+  .railList {
+    display: grid;
+    grid-template-columns: repeat(var(--stages), minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+  }
+
+  .railButton {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.5rem;
+    padding: 0;
+    font-size: var(--fs-s);
+  }
+}
+
+/* ---------- Reduced-motion version: scenes stacked down the page ---------- */
+
+.static {
+  padding-block: var(--space-8);
+  background: var(--c-night);
+  color: var(--c-milk);
+}
+
+.staticHero {
+  max-width: 42rem;
+}
+
+.staticList {
+  display: grid;
+  gap: var(--space-7);
+  margin-top: var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.staticItem {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2 / 1;
+  border-radius: var(--radius-m);
+}
+
+/* Own stacking layer, so the night tint covers every row of the scene */
+.frameScene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.frameFar {
+  position: absolute;
+  bottom: 20%;
+  left: 0;
+  width: 100%;
+  height: 30%;
+}
+
+@media (max-width: 48rem) {
+  .staticItem {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}

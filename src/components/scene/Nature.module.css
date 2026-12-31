@@ -1,0 +1,78 @@
+.sway,
+.bob,
+.canopy {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.sway {
+  animation: sway 3.4s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+.canopy {
+  animation: canopy 5s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes canopy {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+
+.bob {
+  animation: bob 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes bob {
+  from {
+    transform: translate(0, 0) rotate(-3deg);
+  }
+  to {
+    transform: translate(3px, 1.5px) rotate(3deg);
+  }
+}
+
+.shimmer {
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateX(-6px);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translateX(6px);
+  }
+}
+
+.ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple 3.2s ease-out infinite;
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.8;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}

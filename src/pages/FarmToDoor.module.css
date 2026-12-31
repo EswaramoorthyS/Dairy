@@ -1,0 +1,21 @@
+.introArt {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  aspect-ratio: 34 / 16;
+}
+
+.introArt > svg {
+  position: absolute;
+  bottom: 0;
+}
+
+.introPlant {
+  left: 0;
+  width: 72%;
+}
+
+.introVan {
+  right: 0;
+  width: 40%;
+}

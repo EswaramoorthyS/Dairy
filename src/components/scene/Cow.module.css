@@ -1,0 +1,154 @@
+/* Every animated group rotates around its own 0,0 (the joint it hangs from). */
+.tail,
+.headStand,
+.headGraze,
+.ear,
+.bell,
+.chew,
+.stepA,
+.stepB {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.tail {
+  animation: swish 3.2s ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes swish {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  30% {
+    transform: rotate(14deg);
+  }
+  45% {
+    transform: rotate(6deg);
+  }
+  60% {
+    transform: rotate(16deg);
+  }
+}
+
+.headStand {
+  transform-origin: 2px 18px;
+  animation: nod 5s ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes nod {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(6deg);
+  }
+  50% {
+    transform: rotate(-2deg);
+  }
+  65% {
+    transform: rotate(3deg);
+  }
+}
+
+.headGraze {
+  transform-origin: 2px 18px;
+  animation: nibble 1.8s ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes nibble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(5deg);
+  }
+  50% {
+    transform: rotate(-1deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
+
+.chew {
+  transform-origin: 30px 24px;
+  animation: chew 0.5s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes chew {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(1.2px);
+  }
+}
+
+.ear {
+  animation: flick 6s ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes flick {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0deg);
+  }
+  90% {
+    transform: rotate(-22deg);
+  }
+  94% {
+    transform: rotate(6deg);
+  }
+}
+
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5.5s linear var(--delay, 0s) infinite;
+}
+
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+.bell {
+  animation: ring 1.3s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes ring {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+/* Walking: diagonal pairs of legs step together */
+.stepA {
+  animation: step 1.1s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.stepB {
+  animation: step 1.1s ease-in-out var(--delay, 0s) infinite alternate-reverse;
+}
+
+@keyframes step {
+  from {
+    transform: rotate(-13deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}

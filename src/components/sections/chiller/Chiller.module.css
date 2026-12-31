@@ -1,0 +1,187 @@
+/* A steel-framed chiller with a cool light strip and a glass reflection */
+.chiller {
+  --art-h: clamp(8rem, 14vw, 12rem);
+  /* The items are light, so the ring stays night even on a dark section */
+  --focus-ring: var(--c-night);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  overflow: hidden;
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-6);
+  border: 10px solid var(--il-steel);
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgb(255 255 255 / 0.9), transparent 60%),
+    linear-gradient(180deg, #e6f1f6, #d3e5ee);
+  box-shadow:
+    inset 0 0 0 1px var(--il-steel-dark),
+    0 24px 48px -28px rgb(27 36 64 / 0.45);
+}
+
+.chiller::before {
+  content: '';
+  position: absolute;
+  top: var(--space-3);
+  left: 12%;
+  right: 12%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  box-shadow: 0 0 18px 6px rgb(255 255 255 / 0.9);
+}
+
+.chiller::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.35) 38%,
+    transparent 46%
+  );
+  pointer-events: none;
+}
+
+.sign {
+  width: fit-content;
+  margin: 0 auto var(--space-5);
+  padding: 0.2rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--c-night);
+  color: var(--c-milk);
+  font-size: var(--fs-s);
+  font-weight: 700;
+}
+
+/*
+ * Items share each row equally and the last one stretches to fill its row,
+ * so each item's piece of the shelf lip always joins into one full shelf.
+ */
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.items > li {
+  flex: 1 1 22%;
+  min-width: 0;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  border-radius: var(--radius-m);
+  color: var(--c-ink);
+  text-decoration: none;
+}
+
+.item:focus-visible {
+  /* Inset, so the chiller frame doesn't clip the outline on the edge items */
+  outline-offset: -3px;
+}
+
+.art {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: var(--art-h);
+  margin-bottom: -6px;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.art > svg {
+  width: auto;
+  height: 100%;
+}
+
+.item:hover .art,
+.item:focus-visible .art {
+  transform: translateY(-8px);
+}
+
+.lip {
+  align-self: stretch;
+  /* Overlap the neighbours by a pixel so no seams show between items */
+  margin-inline: -1px;
+  height: 14px;
+  background: linear-gradient(
+    180deg,
+    var(--il-steel-light),
+    var(--il-steel) 50%,
+    var(--il-steel-dark)
+  );
+}
+
+/* Brass shelf-edge price tag, hanging from the lip */
+.tag {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 84%;
+  max-width: 12rem;
+  margin-top: 2px;
+  padding: var(--space-3) var(--space-2) var(--space-2);
+  border-radius: 0 0 var(--radius-s) var(--radius-s);
+  background: var(--c-brass);
+  text-align: center;
+  line-height: 1.25;
+  transition: background-color 0.2s var(--ease-out);
+}
+
+.tag::before {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: #d9e9f0;
+}
+
+.item:hover .tag,
+.item:focus-visible .tag {
+  background: var(--c-brass-soft);
+}
+
+.name {
+  margin-top: var(--space-1);
+  font-size: var(--fs-s);
+  font-weight: 800;
+}
+
+.meta {
+  font-size: var(--fs-xs);
+}
+
+.price {
+  margin-top: var(--space-1);
+  font-size: var(--fs-xl);
+  font-stretch: var(--stretch-wide);
+  font-weight: 800;
+}
+
+@media (max-width: 48rem) {
+  .items > li {
+    flex-basis: 45%;
+  }
+}
+
+@media (max-width: 30rem) {
+  .chiller {
+    gap: var(--space-6);
+    border-width: 7px;
+    padding-top: var(--space-6);
+  }
+}

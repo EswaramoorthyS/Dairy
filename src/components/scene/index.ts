@@ -1,0 +1,13 @@
+/** The animated farm illustration kit. Preview them all at /kit in development. */
+export { Barn, DairyPlant, WindTurbine } from './Buildings'
+export { Cow, type CowCoat } from './Cow'
+export { DairyPack, type DairyKind } from './Dairy'
+export { MilkCan, MilkPacket, type MilkVariant } from './Milk'
+export { MilkingMachine } from './MilkingMachine'
+export { MilkingStall } from './MilkingStall'
+export { FeedTrough, GrassTuft, HayBale, Pond, Tree } from './Nature'
+export { Vet, Worker, type SkinTone } from './People'
+export { Doorstep, MilkingHall, PackingLine, TownStreet } from './Places'
+export { BulkTank, LabBench } from './Plant'
+export type { IllustrationProps } from './types'
+export { FeedTruck, MilkVan } from './Vehicles'

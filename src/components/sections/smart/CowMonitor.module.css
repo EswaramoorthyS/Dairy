@@ -1,0 +1,168 @@
+.monitor {
+  padding: var(--space-5);
+  border-radius: var(--radius-l);
+  background: var(--c-night);
+  color: var(--c-milk);
+  box-shadow: inset 0 0 0 1px rgb(207 227 238 / 0.12);
+}
+
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.cowButton {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid rgb(207 227 238 / 0.35);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--c-milk);
+  cursor: pointer;
+}
+
+.cowButton:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+
+.cowButton[aria-pressed='true'] {
+  border-color: var(--c-milk);
+  background: var(--c-milk);
+  color: var(--c-ink);
+}
+
+.cowName {
+  font-weight: 800;
+}
+
+.cowTag {
+  font-size: var(--fs-xs);
+  opacity: 0.8;
+}
+
+/* Status always comes as an icon plus a word, never colour alone */
+.flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  align-self: center;
+  padding: 0.1rem 0.5rem 0.1rem 0.15rem;
+  border-radius: var(--radius-pill);
+  background: var(--c-brass-soft);
+  color: var(--c-ink);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+}
+
+.flagIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--c-ink);
+  color: var(--c-brass-soft);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.readings div {
+  padding-top: var(--space-2);
+  border-top: 1px solid rgb(207 227 238 / 0.16);
+}
+
+.readings dt {
+  font-size: var(--fs-xs);
+  color: rgb(207 227 238 / 0.75);
+}
+
+.readings dd {
+  margin: 0;
+  font-size: var(--fs-l);
+  font-stretch: var(--stretch-wide);
+  font-weight: 800;
+}
+
+.alert {
+  margin-top: var(--space-5);
+}
+
+.alertTitle {
+  font-size: var(--fs-m);
+}
+
+.messages {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* Each step reads like a notification on the vet's phone */
+.message {
+  padding: var(--space-3);
+  border-radius: var(--radius-m);
+  background: var(--c-night-raised);
+  font-size: var(--fs-s);
+}
+
+.messageMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--c-brass-soft);
+}
+
+.calm {
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-m);
+  background: rgb(143 211 166 / 0.12);
+  color: #bfe8cc;
+  font-size: var(--fs-s);
+}
+
+@media (max-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 30rem) {
+  .monitor {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  /* Keeps "10 h 14 min" on one line in the narrow columns */
+  .readings dd {
+    font-size: var(--fs-m);
+  }
+}
+
+/* Brass-soft focus ring on the dark panel */
+.monitor {
+  --focus-ring: var(--c-brass-soft);
+}

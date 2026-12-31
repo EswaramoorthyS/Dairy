@@ -1,0 +1,23 @@
+.stall {
+  position: relative;
+  flex: none;
+  aspect-ratio: 200 / 170;
+}
+
+.cow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  max-width: none;
+  height: 82%;
+}
+
+.machine {
+  position: absolute;
+  bottom: 0;
+  left: 31.8%;
+  width: auto;
+  max-width: none;
+  height: 47%;
+}

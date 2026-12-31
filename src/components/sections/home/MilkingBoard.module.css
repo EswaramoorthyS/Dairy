@@ -1,0 +1,234 @@
+/* A night-coloured control-room board, like the screen in the farm office. */
+.board {
+  --focus-ring: var(--c-brass-soft);
+  --board-muted: rgb(207 227 238 / 0.72);
+  --board-line: rgb(207 227 238 / 0.16);
+  --board-green: #8fd3a6;
+
+  padding-block: var(--space-9);
+  background: var(--c-night);
+  color: var(--c-milk);
+}
+
+.head {
+  max-width: 40rem;
+  margin-bottom: var(--space-7);
+}
+
+.title {
+  font-size: var(--fs-3xl);
+}
+
+.lead {
+  margin-top: var(--space-3);
+  font-size: var(--fs-m);
+  color: var(--board-muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+/* Readings: a 2 x 2 grid split by hairlines, not boxed cards */
+.readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-5);
+  margin: 0;
+}
+
+.reading {
+  container-type: inline-size;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--board-line);
+}
+
+.label {
+  font-size: var(--fs-s);
+  font-weight: 600;
+  color: var(--board-muted);
+}
+
+.value {
+  margin: var(--space-1) 0 0;
+  /* Shrinks with the reading's width so the number and unit stay on one line */
+  font-size: min(var(--fs-3xl), 19cqi);
+  white-space: nowrap;
+  font-stretch: var(--stretch-wide);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--c-brass-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  font-size: var(--fs-m);
+  font-stretch: 100%;
+  font-weight: 600;
+  color: var(--c-sky);
+}
+
+.note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-s);
+  color: var(--board-muted);
+}
+
+.herd {
+  width: 100%;
+  max-width: 13rem;
+  margin-bottom: var(--space-2);
+}
+
+/* Van departures table */
+.departures {
+  padding: var(--space-5);
+  border-radius: var(--radius-m);
+  background: var(--c-night-raised);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-s);
+}
+
+.caption {
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-l);
+  font-stretch: var(--stretch-wide);
+  font-weight: 800;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--board-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 0;
+}
+
+.table thead th {
+  padding-top: 0;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--board-muted);
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.vanId {
+  display: block;
+  font-stretch: var(--stretch-wide);
+  font-weight: 800;
+  color: var(--c-brass-soft);
+}
+
+.route {
+  display: block;
+  font-weight: 400;
+  color: var(--board-muted);
+}
+
+.time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.bar {
+  flex: 1;
+  min-width: 3rem;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--board-line);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--c-brass);
+}
+
+.homes {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: var(--space-1);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.status::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status[data-status='delivered'] {
+  color: var(--board-green);
+}
+
+.status[data-status='moving'] {
+  color: var(--c-brass-soft);
+}
+
+/* The only looping motion on the board: vans still on the road */
+.status[data-status='moving']::before {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(236 211 154 / 0.6);
+  }
+  60% {
+    box-shadow: 0 0 0 0.4rem rgb(236 211 154 / 0);
+  }
+}
+
+@media (max-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 30rem) {
+  .board {
+    padding-block: var(--space-8);
+  }
+
+  .readings {
+    gap: var(--space-5) var(--space-4);
+  }
+
+  .departures {
+    padding: var(--space-4);
+  }
+}

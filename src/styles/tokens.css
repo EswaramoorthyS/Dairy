@@ -1,0 +1,113 @@
+/*
+ * Design tokens for Hundred Bells Dairy.
+ * The palette follows the farm's working morning: night sky at 4:00 AM milking,
+ * morning sky by delivery time, milk, pasture and the brass of the cow bells.
+ */
+:root {
+  /* Colour */
+  --c-night: #1b2440;
+  --c-night-raised: #26325a;
+  --c-sky: #cfe3ee;
+  --c-meadow: #e5efe7;
+  --c-milk: #f8fafb;
+  --c-pasture: #2e6b45;
+  --c-pasture-deep: #1f4c31;
+  --c-brass: #c8962e;
+  --c-brass-soft: #ecd39a;
+  --c-ink: #142019;
+  --c-ink-muted: #46554b;
+  --c-line: #dbe4e8;
+  --c-error: #b3261e;
+  /* Borders of inputs and choices: at least 3:1 on white, milk and sky */
+  --c-control: #6f7d74;
+
+  /*
+   * Keyboard focus ring. Night on light backgrounds; dark areas (header, footer,
+   * night and pasture sections) set it to brass-soft. Both are 3:1 or more.
+   */
+  --focus-ring: var(--c-night);
+
+  /* Type: Archivo, wide cut for headings (like tractor and milk-crate lettering) */
+  --font-sans: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --stretch-wide: 125%;
+
+  /* Type scale: 12, 14, 16, 18, 21, 24, 36, 48, 72 */
+  --fs-xs: 0.75rem;
+  --fs-s: 0.875rem;
+  --fs-base: 1rem;
+  --fs-m: 1.125rem;
+  --fs-l: 1.3125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: clamp(1.75rem, 1.2rem + 2.2vw, 2.25rem);
+  --fs-3xl: clamp(2.125rem, 1.3rem + 3.4vw, 3rem);
+  --fs-4xl: clamp(2.5rem, 1.1rem + 5.6vw, 4.5rem);
+
+  --lh-body: 1.6;
+  --lh-tight: 1.05;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Shape: small for inputs, medium for panels, pill for buttons */
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --radius-l: 28px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container: 76rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --header-h: 4.5rem;
+  /* Space above the footer, and the height of its rolling hills edge */
+  --footer-gap: var(--space-9);
+  --footer-hills-h: clamp(40px, 6vw, 80px);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Illustration colours (used only inside the SVG farm scenes) */
+  --il-cow-white: #fbfbf8;
+  --il-cow-white-shade: #e4e6e1;
+  --il-cow-black: #23262c;
+  --il-cow-brown: #b5814f;
+  --il-cow-brown-shade: #976739;
+  --il-cow-red: #9a5435;
+  --il-cow-red-shade: #7d4128;
+  --il-muzzle: #e8b4a6;
+  --il-hoof: #3a302c;
+  --il-horn: #eadfc6;
+  --il-leather: #6b3f22;
+  --il-steel: #c9d3da;
+  --il-steel-light: #e9eef1;
+  --il-steel-dark: #8696a3;
+  --il-water: #84b8cf;
+  --il-water-deep: #5c97b4;
+  --il-hay: #dcb75c;
+  --il-hay-dark: #b8913c;
+  --il-wood: #8d6239;
+  --il-wall: #e8edf0;
+  --il-fodder: #6f9a3e;
+  --il-shadow: rgb(20 32 25 / 0.16);
+  --il-skin-1: #6f4128;
+  --il-skin-2: #94603f;
+  --il-skin-3: #b98260;
+  --il-skin-shade: rgb(40 20 10 / 0.25);
+  --il-hair: #2a211c;
+  /* Dairy products */
+  --il-clay: #b5603a;
+  --il-clay-shade: #974a2b;
+  --il-paper: #f4ecd9;
+  --il-ghee: #e8b443;
+  --il-butter: #fff3c9;
+  --il-cheese: #f3cd5a;
+  --il-cheese-rind: #d9a42c;
+  --il-glass: #eef3f1;
+}

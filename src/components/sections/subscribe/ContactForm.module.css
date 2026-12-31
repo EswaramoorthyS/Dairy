@@ -1,0 +1,48 @@
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.ways {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.ways p + p {
+  margin-top: var(--space-1);
+}
+
+.wayTitle {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-l);
+}
+
+.ways a {
+  font-size: var(--fs-m);
+  font-weight: 700;
+}
+
+.address {
+  display: grid;
+  margin-bottom: var(--space-2);
+  font-style: normal;
+}
+
+.muted {
+  font-size: var(--fs-s);
+  color: rgb(207 227 238 / 0.8);
+}
+
+/* On the night section, the form sits on milk white like Trace your pack */
+.form {
+  border: 0;
+  background: var(--c-milk);
+}
+
+@media (max-width: 56rem) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

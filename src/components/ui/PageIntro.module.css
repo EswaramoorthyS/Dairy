@@ -1,0 +1,71 @@
+.intro {
+  padding-block: var(--space-8) var(--space-7);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.withArt {
+  padding-bottom: 0;
+  border-bottom: 0;
+  /* A strip of grass along the bottom for the drawing to stand on, under a soft morning sky */
+  background:
+    linear-gradient(0deg, #8fbd6c 0 12px, transparent 12px),
+    linear-gradient(
+      180deg,
+      var(--c-milk) 25%,
+      color-mix(in srgb, var(--c-sky) 55%, var(--c-milk)) 70%,
+      var(--c-sky) 100%
+    );
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.withArt .inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: end;
+}
+
+.withArt .text {
+  align-self: center;
+  padding-bottom: var(--space-7);
+}
+
+.title {
+  max-width: 18ch;
+  font-size: var(--fs-3xl);
+}
+
+.lead {
+  max-width: 60ch;
+  margin-top: var(--space-5);
+  font-size: var(--fs-m);
+  color: var(--c-ink-muted);
+}
+
+/* The drawing stands on the section's bottom edge */
+.art {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 14rem;
+  padding-bottom: 6px;
+}
+
+@media (max-width: 52rem) {
+  .withArt .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .withArt .text {
+    padding-bottom: var(--space-6);
+  }
+
+  .art {
+    min-height: 10rem;
+  }
+}

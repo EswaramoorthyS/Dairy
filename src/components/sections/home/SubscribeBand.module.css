@@ -1,0 +1,115 @@
+/*
+ * Last section on the home page. It runs on under the footer's gap and hills,
+ * so the green hills rise out of this sky instead of a strip of white page.
+ */
+.band {
+  padding-block: var(--space-8) calc(var(--space-8) + var(--footer-hills-h));
+  margin-bottom: calc(-1 * (var(--footer-gap) + var(--footer-hills-h)));
+  background: var(--c-sky);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.bellButton {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-m);
+  background: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bellDisc {
+  display: grid;
+  place-items: center;
+  width: 8.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c-night);
+  box-shadow: 0 18px 32px -18px rgb(27 36 64 / 0.7);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.bellButton:hover .bellDisc {
+  transform: translateY(-3px);
+}
+
+.bellButton:active .bellDisc {
+  transform: translateY(1px);
+}
+
+.bell {
+  width: 62%;
+  /* Swing from the strap, where the bell hangs */
+  transform-origin: 50% 16%;
+}
+
+.swing {
+  animation: swing 1.3s var(--ease-out);
+}
+
+@keyframes swing {
+  0% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(20deg);
+  }
+  35% {
+    transform: rotate(-15deg);
+  }
+  55% {
+    transform: rotate(9deg);
+  }
+  75% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+.bellLabel {
+  font-size: var(--fs-s);
+  color: var(--c-night);
+}
+
+.copy {
+  max-width: 38rem;
+}
+
+.title {
+  font-size: var(--fs-3xl);
+  color: var(--c-night);
+}
+
+.text {
+  margin-top: var(--space-3);
+  font-size: var(--fs-m);
+  color: var(--c-ink-muted);
+}
+
+.cta {
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 40rem) {
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .bellDisc {
+    width: 6.5rem;
+  }
+}

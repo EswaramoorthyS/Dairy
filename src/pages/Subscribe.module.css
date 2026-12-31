@@ -1,0 +1,27 @@
+.introArt {
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  aspect-ratio: 30 / 19;
+}
+
+.introArt > svg {
+  position: absolute;
+  bottom: 0;
+}
+
+.introDoor {
+  left: 0;
+  width: 62%;
+}
+
+.introVan {
+  right: 0;
+  width: 50%;
+}
+
+/* The last section's sky runs on behind the footer's gap and green hills */
+.toHills {
+  padding-bottom: calc(var(--space-9) + var(--footer-hills-h));
+  margin-bottom: calc(-1 * (var(--footer-gap) + var(--footer-hills-h)));
+}

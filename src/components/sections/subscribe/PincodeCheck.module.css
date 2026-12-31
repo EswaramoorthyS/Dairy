@@ -1,0 +1,162 @@
+.check {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.main {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.form {
+  background: var(--c-milk);
+}
+
+.input {
+  max-width: 14rem;
+  font-size: var(--fs-l);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.submit {
+  justify-self: start;
+}
+
+.answer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-m);
+}
+
+.answer p + p {
+  margin-top: var(--space-1);
+}
+
+.yes {
+  border: 2px solid var(--c-pasture);
+  background: #eef5f0;
+}
+
+.no {
+  border: 2px dashed #9aa9a0;
+  background: var(--c-milk);
+}
+
+.van {
+  flex: none;
+  width: 7rem;
+}
+
+.answerTitle {
+  font-size: var(--fs-m);
+  font-weight: 800;
+}
+
+.next {
+  display: inline-block;
+  margin-top: var(--space-2);
+  color: var(--c-pasture);
+  font-weight: 700;
+}
+
+/* The routes read like the departure board in the dairy yard */
+.routes {
+  padding: var(--space-5);
+  border-radius: var(--radius-m);
+  background: var(--c-night);
+  color: var(--c-milk);
+}
+
+.routesTitle {
+  font-size: var(--fs-l);
+}
+
+.routeList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-4);
+  margin-top: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.route {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'van time'
+    'name name'
+    'codes codes';
+  align-items: center;
+  gap: 0.15rem var(--space-2);
+  padding: var(--space-3) var(--space-2);
+  border-top: 1px solid rgb(207 227 238 / 0.16);
+  transition: background-color 0.2s var(--ease-out);
+}
+
+/* The route that matches the pincode just checked */
+.route[data-match='true'] {
+  border-radius: var(--radius-s);
+  background: rgb(236 211 154 / 0.16);
+}
+
+.vanId {
+  grid-area: van;
+  padding: 0.05rem 0.45rem;
+  border-radius: var(--radius-s);
+  background: var(--c-brass-soft);
+  color: var(--c-night);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  font-stretch: var(--stretch-wide);
+  white-space: nowrap;
+}
+
+.arrives {
+  grid-area: time;
+  justify-self: end;
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--c-brass-soft);
+  white-space: nowrap;
+}
+
+.routeName {
+  grid-area: name;
+  margin-top: var(--space-1);
+  font-weight: 700;
+}
+
+.pincodes {
+  grid-area: codes;
+  font-size: var(--fs-s);
+  color: rgb(207 227 238 / 0.8);
+  font-variant-numeric: tabular-nums;
+}
+
+.pincode {
+  white-space: nowrap;
+}
+
+@media (max-width: 60rem) {
+  .check {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 36rem) {
+  .routeList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .answer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

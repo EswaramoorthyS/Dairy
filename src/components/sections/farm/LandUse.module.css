@@ -1,0 +1,148 @@
+/*
+ * The 40-acre field plan, on the pale meadow-green section. Every acre colour keeps
+ * at least 3.4:1 against the background, and neighbouring uses are easy to tell apart, also
+ * with colour-blindness. Each square also carries a small drawing of its use.
+ */
+.fodder {
+  fill: #a8740f;
+}
+
+.pasture {
+  fill: #33877a;
+}
+
+.buildings {
+  fill: var(--c-night-raised);
+}
+
+.solar {
+  fill: #6b5bb8;
+}
+
+.trees {
+  fill: #1f5a38;
+}
+
+.ponds {
+  fill: #2b78b0;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.plan {
+  margin: 0;
+}
+
+/* The plan stays in view while the legend beside it scrolls past */
+@media (min-width: 52.01rem) {
+  .plan {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-5));
+  }
+}
+
+.grid {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tile,
+.use {
+  transition: opacity 0.2s var(--ease-out);
+}
+
+.tile[data-dimmed],
+.use[data-dimmed] {
+  opacity: 0.35;
+}
+
+.caption {
+  margin-top: var(--space-3);
+  font-size: var(--fs-s);
+  color: var(--section-muted);
+}
+
+.legend {
+  display: grid;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.use {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  align-items: baseline;
+}
+
+.swatch {
+  grid-row: span 2;
+  align-self: start;
+  width: 2rem;
+  height: 2rem;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.acres {
+  font-size: var(--fs-l);
+  font-stretch: var(--stretch-wide);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.text {
+  grid-column: 2 / -1;
+  font-size: var(--fs-s);
+  color: var(--section-muted);
+}
+
+.care {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.careItem {
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--c-pasture);
+}
+
+.careTitle {
+  font-size: var(--fs-l);
+}
+
+.careText {
+  margin-top: var(--space-2);
+  color: var(--section-muted);
+}
+
+@media (max-width: 52rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .plan {
+    max-width: 25rem;
+  }
+
+  .care {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}

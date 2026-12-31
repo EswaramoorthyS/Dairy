@@ -1,0 +1,145 @@
+/*
+ * Chart colours on the night surface (#1b2440). The column brass is one step
+ * darker than the brand brass so it sits in the dark-mode lightness band
+ * (checked with the dataviz palette validator). Text uses text colours only.
+ */
+.figure {
+  --chart-bar: #bf8c28;
+  --chart-bar-active: var(--c-brass-soft);
+  --chart-grid: rgb(207 227 238 / 0.14);
+  --chart-text: var(--c-milk);
+  --chart-text-2: rgb(207 227 238 / 0.75);
+
+  margin: 0;
+}
+
+.caption {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--chart-text-2);
+}
+
+.plot {
+  position: relative;
+  border-radius: var(--radius-s);
+}
+
+.plot:focus-visible {
+  outline-offset: 6px;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.tick {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  fill: var(--chart-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  fill: var(--chart-bar);
+  transition: fill 0.15s var(--ease-out);
+}
+
+.barActive {
+  fill: var(--chart-bar-active);
+}
+
+.reference {
+  stroke: var(--chart-text-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+
+.referenceLabel {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--chart-text);
+  paint-order: stroke;
+  stroke: var(--c-night);
+  stroke-width: 4px;
+  pointer-events: none;
+}
+
+.note {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--chart-text);
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-s);
+  background: var(--c-milk);
+  color: var(--c-ink);
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 8px));
+  pointer-events: none;
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.3);
+}
+
+.tooltip strong {
+  font-size: var(--fs-m);
+}
+
+.tooltip span {
+  color: var(--c-ink-muted);
+}
+
+.table {
+  margin-top: var(--space-3);
+  font-size: var(--fs-s);
+}
+
+.table summary {
+  width: fit-content;
+  color: var(--c-brass-soft);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.table table {
+  width: 100%;
+  max-width: 24rem;
+  margin-top: var(--space-3);
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--chart-grid);
+  text-align: left;
+  font-weight: 400;
+}
+
+.table thead th {
+  font-weight: 700;
+  color: var(--chart-text-2);
+}
+
+.table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,76 @@
+.spin {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: spin 0.7s linear var(--delay, 0s) infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bounce {
+  animation: bounce 0.32s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1.2px);
+  }
+}
+
+.puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: puff 1.8s ease-out infinite;
+}
+
+@keyframes puff {
+  from {
+    opacity: 0.8;
+    transform: translate(0, 0) scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-14px, -16px) scale(2);
+  }
+}
+
+.glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glow 2.4s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1.15);
+  }
+}
+
+.brand {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-stretch: 125%;
+  font-weight: 800;
+}
+
+.small {
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  font-weight: 600;
+}
+
+.badge {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-stretch: 125%;
+  font-weight: 800;
+}

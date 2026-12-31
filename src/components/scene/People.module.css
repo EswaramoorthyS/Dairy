@@ -1,0 +1,115 @@
+/* Limbs rotate around their joint, which is each group's 0,0 point. */
+.joint {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.legFront {
+  animation: leg 0.9s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.legBack {
+  animation: leg 0.9s ease-in-out var(--delay, 0s) infinite alternate-reverse;
+}
+
+/* Arms swing opposite to the leg on the same side */
+.armFront {
+  animation: arm 0.9s ease-in-out var(--delay, 0s) infinite alternate-reverse;
+}
+
+.armBack {
+  animation: arm 0.9s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes leg {
+  from {
+    transform: rotate(20deg);
+  }
+  to {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes arm {
+  from {
+    transform: rotate(16deg);
+  }
+  to {
+    transform: rotate(-16deg);
+  }
+}
+
+.bob {
+  animation: bob 0.45s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+.canSway,
+.bagSway {
+  animation: sway 0.9s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+/* Pitching hay: the upper body lifts and lowers the fork */
+.pitch {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: pitch 2.4s ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes pitch {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(-9deg);
+  }
+  60% {
+    transform: rotate(-11deg);
+  }
+}
+
+/* Vet tablet: a sweeping scan line and a heart-rate trace that redraws */
+.scan {
+  animation: scan 2.2s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(22px);
+  }
+}
+
+.pulse {
+  stroke-dasharray: 40;
+  animation: trace 1.6s linear var(--delay, 0s) infinite;
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 40;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
