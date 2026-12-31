@@ -63,6 +63,11 @@ All farm details are sample content. Replace them in `src/data/` before publishi
 The forms (pincode check, milk plan, farm visit, contact) check what's typed and show a
 confirmation, but nothing is sent: there is no server.
 
+## Vercel
+
+Import this GitHub repository into Vercel. `vercel.json` sets the build command, `dist` output
+directory, and SPA route fallback for React Router deep links.
+
 ## Accessibility
 
 - `src/app/a11y.test.tsx` runs axe-core on every page (colour contrast is checked in the browser,
