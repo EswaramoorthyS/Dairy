@@ -1,8 +1,26 @@
 {
-  "name": "hundred-bells-dairy",
-  "private": true,
-  "version": "0.0.0",
+  "name": "create-hundred-bells-dairy",
+  "version": "1.0.0",
+  "description": "Scaffold the Hundred Bells Dairy Vite website",
   "type": "module",
+  "bin": {
+    "create-hundred-bells-dairy": "bin/create-hundred-bells-dairy.js"
+  },
+  "files": [
+    "bin/create-hundred-bells-dairy.js",
+    ".gitignore",
+    ".prettierignore",
+    ".prettierrc.json",
+    "README.md",
+    "eslint.config.js",
+    "index.html",
+    "public/",
+    "src/",
+    "tsconfig.app.json",
+    "tsconfig.json",
+    "tsconfig.node.json",
+    "vite.config.ts"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

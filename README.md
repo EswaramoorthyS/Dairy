@@ -1,7 +1,19 @@
-# Hundred Bells Dairy
+# Create Hundred Bells Dairy
 
-Marketing website for a modern dairy farm with 120 cows: animated farm scenes, the farm-to-door
-milk journey, products and a daily milk subscription. Pure front end, no server.
+Scaffold the Hundred Bells Dairy Vite website from the public npm package:
+
+```sh
+npx create-hundred-bells-dairy@latest my-dairy-site
+cd my-dairy-site
+npm install
+npm run dev
+```
+
+The package page will be at [npmjs.com/package/create-hundred-bells-dairy](https://www.npmjs.com/package/create-hundred-bells-dairy) after the first publish.
+
+This is a website starter, not a reusable component library. It is a client-side marketing website
+with animated farm scenes, the farm-to-door milk journey, products and a daily milk subscription.
+There is no server.
 
 ## Stack
 
@@ -59,3 +71,9 @@ confirmation, but nothing is sent: there is no server.
   ones. New dark areas need to set it.
 - Looping animations stop with the OS "reduce motion" setting, and with the Pause animations
   button in the footer.
+
+## Publishing
+
+The package is prepared for the public npm registry. Publish it with `npm publish --access public`
+after signing in to npm. Choose a license before publishing if you want others to have permission
+to reuse the starter code.
