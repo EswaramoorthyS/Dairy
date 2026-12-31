@@ -75,5 +75,8 @@ confirmation, but nothing is sent: there is no server.
 ## Publishing
 
 The package is prepared for the public npm registry. Publish it with `npm publish --access public`
-after signing in to npm. Choose a license before publishing if you want others to have permission
-to reuse the starter code.
+after signing in to npm.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

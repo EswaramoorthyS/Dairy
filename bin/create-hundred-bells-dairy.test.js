@@ -46,7 +46,9 @@ describe("create-hundred-bells-dairy", () => {
     writeFileSync(existingFile, "keep");
 
     try {
-      expect(() => execFileSync(process.execPath, [generator, projectDirectory])).toThrow();
+      expect(() =>
+        execFileSync(process.execPath, [generator, projectDirectory], { stdio: "ignore" }),
+      ).toThrow();
       expect(readFileSync(existingFile, "utf8")).toBe("keep");
     } finally {
       rmSync(temporaryDirectory, { recursive: true, force: true });

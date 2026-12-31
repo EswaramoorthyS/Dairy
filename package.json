@@ -2,6 +2,7 @@
   "name": "create-hundred-bells-dairy",
   "version": "1.0.0",
   "description": "Scaffold the Hundred Bells Dairy Vite website",
+  "license": "MIT",
   "type": "module",
   "bin": {
     "create-hundred-bells-dairy": "bin/create-hundred-bells-dairy.js"

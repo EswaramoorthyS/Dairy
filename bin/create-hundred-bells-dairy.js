@@ -12,7 +12,8 @@ if (requestedPath === "--help" || requestedPath === "-h") {
 
 const projectDirectory = resolve(requestedPath ?? "hundred-bells-dairy");
 if (existsSync(projectDirectory) && readdirSync(projectDirectory).length > 0) {
-  throw new Error(`Target directory is not empty: ${projectDirectory}`);
+  console.error(`Cannot scaffold into a non-empty directory: ${projectDirectory}`);
+  process.exit(1);
 }
 
 mkdirSync(projectDirectory, { recursive: true });
